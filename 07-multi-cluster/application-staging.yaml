@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: webapp-staging
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/YOUR-GITHUB-USER/argo-cd-course.git
+    targetRevision: HEAD
+    path: 06-helm-kustomize/kustomize/overlays/dev
+  destination:
+    # Replace with the address shown by: argocd cluster list
+    server: https://STAGING_API_SERVER_ADDRESS
+    namespace: webapp-dev
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+    automated:
+      prune: true

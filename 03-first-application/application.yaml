@@ -1,0 +1,22 @@
+# Applied once by hand with kubectl. Kept OUTSIDE the synced path (dev/)
+# so the application doesn't try to manage its own definition.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: webapp-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/YOUR-GITHUB-USER/argo-cd-course.git
+    targetRevision: HEAD
+    path: 03-first-application/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: webapp
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+    automated:
+      prune: true
+      selfHeal: true

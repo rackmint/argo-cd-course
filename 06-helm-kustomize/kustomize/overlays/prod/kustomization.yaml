@@ -1,0 +1,10 @@
+resources:
+  - ../../base
+namespace: webapp-prod
+replicas:
+  - name: webapp
+    count: 4
+configMapGenerator:
+  - name: webapp-config
+    literals:
+      - HEADER=Hello from prod

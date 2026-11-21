@@ -1,0 +1,6 @@
+apiVersion: v2
+name: webapp
+description: Example web application for the Argo CD course
+type: application
+version: 0.1.0
+appVersion: "1.25"

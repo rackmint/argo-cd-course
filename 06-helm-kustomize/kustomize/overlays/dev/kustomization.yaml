@@ -1,0 +1,10 @@
+resources:
+  - ../../base
+namespace: webapp-dev
+replicas:
+  - name: webapp
+    count: 2
+configMapGenerator:
+  - name: webapp-config
+    literals:
+      - HEADER=Hello from dev

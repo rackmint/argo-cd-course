@@ -1,0 +1,10 @@
+replicaCount: 2
+image:
+  repository: nginx
+  tag: "1.25"
+header: "Hello from default"
+
+# The standard fix for the Helm "ConfigMap rollout trap": put a checksum of the
+# ConfigMap in the Pod template so a config change rolls the Pods.
+# Set to false to experience the trap (see the README in 06-helm-kustomize/).
+configChecksum: true

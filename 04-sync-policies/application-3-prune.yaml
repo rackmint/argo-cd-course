@@ -1,0 +1,21 @@
+# Same application as guide 03 (webapp-dev), with a different sync policy.
+# Apply with: kubectl apply -f 04-sync-policies/application-3-prune.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: webapp-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/YOUR-GITHUB-USER/argo-cd-course.git
+    targetRevision: HEAD
+    path: 03-first-application/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: webapp
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+    automated:
+      prune: true
